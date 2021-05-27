@@ -77,7 +77,7 @@ Note: From this point on, you do not need to use npm again. Doing so will give y
 
 File name: /etc/systemd/system/companion.service  
    ```bash
-sudo nano /etc/systemd/system/companion.service` (copy the below code into the file, then save)
+sudo nano /etc/systemd/system/companion.service`
    ```
 
 ```bash
@@ -99,9 +99,17 @@ TimeoutStopSec=60
 WantedBy=multi-user.target
 ```
 
-> Don't forget to enable the service with `sudo systemctl enable companion.service` and reboot `sudo reboot`  
-> When using the network-online.target with systemd make sure this service is enabled;  
-> `sudo systemctl enable systemd-networkd-wait-online.service`
+1. ENABLE SERVICE 1 
+
+```bash
+sudo systemctl enable companion.service
+```
+and reboot `sudo reboot`  
+
+1. ENABLE SERVICE 2
+```bash
+sudo systemctl enable systemd-networkd-wait-online.service
+```
 
 # CompanionPi Unit File
 
