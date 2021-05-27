@@ -1,4 +1,4 @@
-# Installing Companion
+# INSTALL COMPANION
 
 1. Make sure apt and all installed packages are up-to-date.
 
@@ -72,13 +72,15 @@ Note: From this point on, you do not need to use npm again. Doing so will give y
    ./tools/build_writefile.sh
    ```
 
-1.Editing Auto Start Companion on Linux Using systemd
-# Unit File
+
+# Editing Auto Start Companion on Linux Using systemd
 
 File name: /etc/systemd/system/companion.service  
-Command: `sudo nano /etc/systemd/system/companion.service` (copy the below code into the file, then save)
+   ```bash
+sudo nano /etc/systemd/system/companion.service` (copy the below code into the file, then save)
+   ```
 
-```
+```bash
 [Unit]
 Description=Bitfocus Companion (v2.0.0)
 After=network-online.target
