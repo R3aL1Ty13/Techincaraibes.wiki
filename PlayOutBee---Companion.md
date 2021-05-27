@@ -77,7 +77,7 @@ Note: From this point on, you do not need to use npm again. Doing so will give y
 
 File name: /etc/systemd/system/companion.service  
    ```bash
-sudo nano /etc/systemd/system/companion.service`
+sudo nano /etc/systemd/system/companion.service
    ```
 
 ```bash
