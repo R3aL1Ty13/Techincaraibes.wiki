@@ -72,6 +72,61 @@ Note: From this point on, you do not need to use npm again. Doing so will give y
    ./tools/build_writefile.sh
    ```
 
-1. Follow the instructions here to create a service which will start Companion automatically at system boot: [auto start companion using systemd](https://github.com/bitfocus/companion/wiki/Auto-Start-Companion-on-Linux-Using-systemd).
+1.Editing Auto Start Companion on Linux Using systemd
+# Unit File
 
-1. Reboot your Raspberry Pi (`sudo reboot`), wait a couple minutes, and you should be able to access the Companion UI on port 8000 of your Raspberry Pi's IP address (i.e. `http://192.168.1.2:8000`)
+File name: /etc/systemd/system/companion.service  
+Command: `sudo nano /etc/systemd/system/companion.service` (copy the below code into the file, then save)
+
+```
+[Unit]
+Description=Bitfocus Companion (v2.0.0)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/companion
+ExecStart=node /home/pi/companion/headless_ip.js 0.0.0.0
+Restart=on-failure
+KillSignal=SIGINT
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target
+```
+
+> Don't forget to enable the service with `sudo systemctl enable companion.service` and reboot `sudo reboot`  
+> When using the network-online.target with systemd make sure this service is enabled;  
+> `sudo systemctl enable systemd-networkd-wait-online.service`
+
+# CompanionPi Unit File
+
+More information about the CompanionPi project can be found here: [[CompanionPi Documentation]]  
+This is the unit file included in the CompanionPi flashable images. This is meant as a point of reference only. This file will not work with a standard manual installation of Companion. Note the difference in `WorkingDirectory` and `ExecStart`.
+
+File name: /etc/systemd/system/companion.service  
+Command: `sudo nano /etc/systemd/system/companion.service`
+
+```
+[Unit]
+Description=Bitfocus Companion (v2.0)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/usr/local/src/companion
+ExecStart=node /usr/local/src/companion/headless_ip.js 0.0.0.0
+Restart=on-failure
+KillSignal=SIGINT
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target
+```
+
+When using the network-online.target with systemd make sure this service is enabled;
+`sudo systemctl enable systemd-networkd-wait-online.service`
+
