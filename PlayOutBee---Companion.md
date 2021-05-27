@@ -75,25 +75,3 @@ Note: From this point on, you do not need to use npm again. Doing so will give y
 1. Follow the instructions here to create a service which will start Companion automatically at system boot: [auto start companion using systemd](https://github.com/bitfocus/companion/wiki/Auto-Start-Companion-on-Linux-Using-systemd).
 
 1. Reboot your Raspberry Pi (`sudo reboot`), wait a couple minutes, and you should be able to access the Companion UI on port 8000 of your Raspberry Pi's IP address (i.e. `http://192.168.1.2:8000`)
-
-# Adding a Desktop User Interface
-
-After rebooting your Pi post-install, we can add a Desktop User Interface by following these steps:
-
-1. Let's install some more applications:
-
-   ```bash
-   cd ~
-   sudo apt install lightdm xfce4 xfce4-terminal rc-gui chromium filezilla
-   ```
-
-2. Once those are done installing, you'll need to tweak some settings in the `raspi-config` command-line utility:
-   - Set the Pi to automatically boot to the desktop: `3 Boot Options` --> `B1 Desktop / CLI` --> `Desktop` or `Desktop Autologin`
-   - Set your locale: `4 Localisation Options` --> all sub-menu items should be adjusted to match your locale
-   - Set your default desktop resolution: `7 Advanced Options` --> `A5 Resolution`
-   - Network-facing system name: `2 Network Options` --> `N1 Hostname`
-     - You must reboot for this change to take effect
-
-# Updating Companion
-
-Instructions for updating Companion on your Raspberry Pi can be found here: [[Updating Companion on your Raspberry Pi]]
