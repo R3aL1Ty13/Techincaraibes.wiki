@@ -124,3 +124,24 @@ static ip_address=192.168.8.105/24
 static routers=192.168.8.1
 static domain_name_servers=192.168.8.1 8.8.8.8
 ```
+
+1. BACKUP SD
+
+# FIND disk
+```bash
+diskutil list
+```
+
+# BACKUP SD
+
+sudo dd if=/dev/disk2 of=/Users/techincaraibes/Desktop/PiSDCardBackup.dmg
+```
+
+# RESTORE SD
+```bash
+diskutil unmountDisk /dev/disk1
+sudo dd if=/Users/techincaraibes/Desktop/PiSDCardBackup.dmg of=/dev/disk1
+```bash
+
+Be sure to replace /dev/disk1 once again with your card ID, and specify the proper location for the backup image you're restoring from.
+
