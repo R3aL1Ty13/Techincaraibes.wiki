@@ -133,7 +133,7 @@ diskutil list
 ```
 
 # BACKUP SD
-
+```bash
 sudo dd if=/dev/disk2 of=/Users/techincaraibes/Desktop/PiSDCardBackup.dmg
 ```
 
@@ -141,7 +141,7 @@ sudo dd if=/dev/disk2 of=/Users/techincaraibes/Desktop/PiSDCardBackup.dmg
 ```bash
 diskutil unmountDisk /dev/disk1
 sudo dd if=/Users/techincaraibes/Desktop/PiSDCardBackup.dmg of=/dev/disk1
-```bash
+```
 
 Be sure to replace /dev/disk1 once again with your card ID, and specify the proper location for the backup image you're restoring from.
 
