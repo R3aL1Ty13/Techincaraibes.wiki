@@ -110,3 +110,17 @@ and reboot `sudo reboot`
 ```bash
 sudo systemctl enable systemd-networkd-wait-online.service
 ```
+
+
+# CONFIGURE IP 
+
+```bash
+sudo nano /etc/dhcpcd.conf
+```
+
+```bash
+interface eth0
+static ip_address=192.168.8.105/24
+static routers=192.168.8.1
+static domain_name_servers=192.168.8.1 8.8.8.8
+```
